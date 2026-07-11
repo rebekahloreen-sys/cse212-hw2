@@ -9,11 +9,18 @@ public static class Arrays
     public static double[] MultiplesOf(double number, int length)
     {
         // TODO Problem 1 Start
-        // Remember: Using comments in your program, write down your process for solving this problem
-        // step by step before you write the code. The plan should be clear enough that it could
-        // be implemented by another person.
-
-        return []; // replace this return statement with your own
+        //recieves 2 numbers, starting number(number), and number of multiples(length)
+        //we need to return an array, so we create this:
+        double[] results = new double[length];
+        //we're using i for the loops, going through each postition
+        for (int i = 0; i < length; i++)
+        {
+            // we're multiplying the starting number and storing them in results
+            // since the index is different from the multiplier, we add 1 to each i
+            results[i] = number * (i + 1);
+        }
+        //returning the array
+        return results;
     }
 
     /// <summary>
@@ -26,8 +33,24 @@ public static class Arrays
     public static void RotateListRight(List<int> data, int amount)
     {
         // TODO Problem 2 Start
-        // Remember: Using comments in your program, write down your process for solving this problem
-        // step by step before you write the code. The plan should be clear enough that it could
-        // be implemented by another person.
+        //we need to figure out how many items move from the end to the beginning
+        //create a new list for the new order, cause that's easier than moving them around in the same list
+        List<int> rotated = new();
+        //data.count says how many items we have, and int i = data.count - amount says on which index we start on
+        //i<data.count says when to stop
+        //we loop through the end of the list to add the items to a new list
+        for (int i = data.Count - amount; i < data.Count; i++)
+        {
+            rotated.Add(data[i]);
+        }
+        //we add the leftover items from the beginning of the original
+        for (int i = 0; i < data.Count - amount; i++)
+        {
+            rotated.Add(data[i]);
+        }
+        //modifying the original list by overriding it with the new one
+        data.Clear();
+        data.AddRange(rotated);
+
     }
 }
